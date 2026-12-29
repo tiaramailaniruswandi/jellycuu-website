@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#69713a">
+  <title>JELLYCUU — Jelly Drink</title>
+  <style>
+    :root{
+      --olive:#69713a; --olive-dark:#4e572b; --cream:#f8f2d9;
+      --cream-2:#eee6c5; --ink:#343923; --muted:#77785f; --white:#fffdf4;
+      --line:rgba(78,87,43,.18); --shadow:0 18px 45px rgba(49,57,28,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;cursor:pointer}
+    .topbar{background:var(--olive-dark);color:var(--cream);text-align:center;padding:9px 16px;font-size:12px;letter-spacing:1.5px}
+    header{position:sticky;top:0;z-index:20;background:rgba(248,242,217,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1120px;margin:auto;padding:13px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:23px;letter-spacing:5px;color:var(--olive-dark)}
+    .brand img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+    .navlinks{display:flex;align-items:center;gap:28px;font-size:13px;color:#55583b}
+    .navlinks a:hover{color:var(--olive)}
+    .cart-btn{border:1px solid var(--olive);background:var(--olive);color:var(--cream);padding:11px 17px;border-radius:30px;font-size:13px}
+    .hero{max-width:1120px;margin:auto;padding:70px 24px 62px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px}
+    .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--olive);font-weight:bold}
+    h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(48px,7vw,82px);line-height:.98;font-weight:400;letter-spacing:-2px;margin:18px 0;color:var(--olive-dark)}
+    h1 em{font-weight:400;color:#9b8952}
+    .hero p{max-width:470px;color:#6c6d55;line-height:1.8;font-size:15px}
+    .hero-actions{display:flex;align-items:center;gap:13px;margin-top:28px;flex-wrap:wrap}
+    .primary{display:inline-block;background:var(--olive);color:var(--cream);padding:15px 24px;border-radius:30px;font-size:13px;letter-spacing:.5px;border:1px solid var(--olive)}
+    .secondary{display:inline-block;padding:15px 22px;border:1px solid var(--olive);color:var(--olive-dark);border-radius:30px;font-size:13px}
+    .hero-art{min-height:420px;border-radius:48% 48% 42% 42%;background:var(--olive);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+    .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid rgba(248,242,217,.35);border-radius:50%;width:360px;height:360px}
+    .hero-art:after{width:440px;height:440px}
+    .hero-logo{position:relative;z-index:1;width:65%;max-width:290px;border-radius:50%;border:0;box-shadow:0 15px 40px rgba(0,0,0,.12)}
+    .floating-note{position:absolute;z-index:2;bottom:36px;right:22px;background:var(--cream);color:var(--olive-dark);padding:13px 18px;border-radius:30px;font-family:Georgia,serif;font-style:italic;box-shadow:var(--shadow);font-size:14px}
+    .section{padding:70px 24px}
+    .section-inner{max-width:1120px;margin:auto}
+    .section-head{text-align:center;margin-bottom:35px}
+    .section-head h2{font-family:Georgia,serif;font-size:42px;font-weight:400;color:var(--olive-dark);margin:12px 0}
+    .section-head p{color:var(--muted);font-size:14px}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .product{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:15px;box-shadow:0 8px 25px rgba(49,57,28,.045);transition:.2s}
+    .product:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .product-photo{height:220px;border-radius:15px;background:var(--cream-2);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px}.product-photo img{height:100%;width:100%;object-fit:contain;display:block}
+    .cup{width:93px;height:120px;border:4px solid rgba(255,253,244,.95);border-top:8px solid #fffdf4;border-radius:12px 12px 25px 25px;position:relative;box-shadow:inset 0 -12px 0 rgba(255,255,255,.14),0 10px 20px rgba(0,0,0,.08);transform:perspective(150px) rotateX(-3deg)}
+    .cup:before{content:"";position:absolute;left:-8px;right:-8px;top:-12px;height:12px;border-radius:50%;background:#fffdf4;border:2px solid rgba(105,113,58,.18)}
+    .cup:after{content:"J";position:absolute;inset:35px 0 auto;text-align:center;color:rgba(255,255,255,.85);font-family:Georgia,serif;font-size:29px}
+    .straw{position:absolute;width:7px;height:64px;top:28px;left:calc(50% + 15px);background:var(--straw,#f3e8bd);border-radius:5px;transform:rotate(8deg);z-index:2}
+    .product:nth-child(1) .cup{background:#9ca36a}.product:nth-child(1){--straw:#f6edcc}
+    .product:nth-child(2) .cup{background:#c77c79}.product:nth-child(2){--straw:#f8dfd7}
+    .product:nth-child(3) .cup{background:#d6a64f}.product:nth-child(3){--straw:#fff0c5}
+    .product:nth-child(4) .cup{background:#9a805b}.product:nth-child(4){--straw:#e9dcc6}
+    .product-info{padding:17px 4px 4px}
+    .product-info h3{font-family:Georgia,serif;font-weight:400;font-size:20px;margin:0 0 7px;color:var(--olive-dark)}
+    .product-info p{font-size:12px;line-height:1.6;color:var(--muted);min-height:38px;margin:0 0 14px}
+    .product-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .price{font-weight:bold;color:var(--olive-dark);font-size:14px}
+    .add{border:0;background:var(--olive);color:var(--cream);width:34px;height:34px;border-radius:50%;font-size:21px;line-height:1}
+    .how{background:var(--olive);color:var(--cream)}
+    .how .section-head h2,.how .section-head p,.how .eyebrow{color:var(--cream)}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .step{border:1px solid rgba(248,242,217,.25);border-radius:18px;padding:25px}
+    .step span{font-family:Georgia,serif;font-size:30px;color:#d8d0a6}
+    .step h3{font-family:Georgia,serif;font-weight:400;font-size:21px;margin:12px 0 8px}
+    .step p{font-size:13px;line-height:1.7;color:#e3dfc5;margin:0}
+    .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}
+    .about-mark{background:var(--cream-2);border-radius:22px;padding:30px;text-align:center}
+    .about-mark img{width:min(100%,240px);border-radius:50%}
+    .about h2{font-family:Georgia,serif;font-weight:400;font-size:40px;color:var(--olive-dark);margin:12px 0}
+    .about p{font-size:14px;line-height:1.9;color:var(--muted)}
+    footer{background:var(--olive-dark);color:var(--cream);padding:30px 24px;text-align:center}
+    footer .footbrand{font-family:Georgia,serif;font-size:25px;letter-spacing:5px}
+    footer p{font-size:12px;color:#dcd8bc;margin:10px 0 0}
+    .overlay{display:none;position:fixed;inset:0;background:rgba(28,32,17,.45);z-index:40}
+    .overlay.show{display:block}
+    .cart-panel{position:fixed;right:0;top:0;height:100%;width:min(420px,100%);background:var(--white);z-index:50;padding:25px;transform:translateX(105%);transition:.25s;display:flex;flex-direction:column}
+    .cart-panel.show{transform:translateX(0)}
+    .cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+    .cart-head h3{font-family:Georgia,serif;font-weight:400;font-size:25px;margin:0;color:var(--olive-dark)}
+    .close{border:0;background:transparent;font-size:27px;color:var(--olive-dark)}
+    #cartItems{flex:1;overflow:auto;padding:15px 0}
+    .empty{color:var(--muted);font-size:14px;text-align:center;padding:50px 0}
+    .cart-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+    .cart-row strong{display:block;font-size:14px;color:var(--olive-dark)}
+    .cart-row small{color:var(--muted)}
+    .qty{display:flex;align-items:center;gap:9px}
+    .qty button{border:1px solid var(--line);background:var(--cream);border-radius:50%;width:27px;height:27px;color:var(--olive-dark)}
+    .cart-foot{border-top:1px solid var(--line);padding-top:18px}
+    .total{display:flex;justify-content:space-between;font-weight:bold;color:var(--olive-dark);margin-bottom:16px}
+    .checkout{width:100%;border:0;background:var(--olive);color:var(--cream);padding:15px;border-radius:30px}
+    .checkout:disabled{opacity:.45;cursor:not-allowed}
+    .notice{font-size:11px;line-height:1.5;color:var(--muted);margin-top:10px;text-align:center}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:35px;padding-top:48px}.hero-art{min-height:340px;max-width:520px;width:100%;margin:auto}.products{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.about-mark{order:2}}
+    @media(max-width:560px){.nav{padding:11px 16px}.navlinks{display:none}.brand{font-size:19px}.hero{padding:45px 20px}.hero-art{min-height:290px}.hero-logo{width:68%}.section{padding:55px 18px}.section-head h2{font-size:35px}.products{gap:11px}.product{padding:10px;border-radius:15px}.product-photo{height:165px}.cup{transform:scale(.85)}.product-info h3{font-size:17px}.product-info p{font-size:11px;min-height:52px}.steps{grid-template-columns:1fr}.about h2{font-size:34px}}
+  </style>
+</head>
+<body>
+  <div class="topbar">A LITTLE JELLY, A LOT OF HAPPINESS ✦</div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#home"><img src="assets/logo-jellycuu.webp" alt="Logo Jellycuu"> JELLYCUU</a>
+      <div class="navlinks"><a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#about">About Us</a></div>
+      <button class="cart-btn" onclick="openCart()">Keranjang (<span id="cartCount">0</span>)</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <div class="eyebrow">Jelly drink • Freshly made</div>
+        <h1>A sip of<br><em>happy</em> moments.</h1>
+        <p>Temukan kesegaran di setiap tegukan! Jellycuu hadir dengan minuman jelly yang lembut, manis, dan menyenangkan untuk menemani harimu.</p>
+        <div class="hero-actions"><a class="primary" href="#menu">Pesan Sekarang ↗</a><a class="secondary" href="#about">Kenalan dengan kami</a></div>
+      </div>
+      <div class="hero-art">
+        <img class="hero-logo" src="assets/logo-jellycuu.webp" alt="Jellycuu logo">
+        <div class="floating-note">made with a little joy ♡</div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-inner">
+        <div class="section-head">
+          <div class="eyebrow">Find your favorite</div>
+          <h2>Our Jelly Menu</h2>
+          <p>Pilih rasa favoritmu. Semua minuman hanya <strong>Rp10.000</strong> per pcs.</p>
+        </div>
+        <div class="products">
+          <article class="product">
+            <div class="product-photo"><img src="assets/varian-ungu.webp" alt="Jellycuu varian ungu"></div>
+            <div class="product-info"><h3>Varian Ungu</h3><p>Minuman jelly dengan tampilan ungu yang creamy.</p><div class="product-bottom"><span class="price">Rp10.000</span><button class="add" onclick="addToCart('Varian Ungu')" aria-label="Tambah Varian Ungu">+</button></div></div>
+          </article>
+          <article class="product">
+            <div class="product-photo"><img src="assets/varian-cokelat.webp" alt="Jellycuu varian cokelat"></div>
+            <div class="product-info"><h3>Varian Cokelat</h3><p>Minuman jelly dengan warna cokelat yang menggoda.</p><div class="product-bottom"><span class="price">Rp10.000</span><button class="add" onclick="addToCart('Varian Cokelat')" aria-label="Tambah Varian Cokelat">+</button></div></div>
+          </article>
+          <article class="product">
+            <div class="product-photo"><img src="assets/varian-pink.webp" alt="Jellycuu varian pink"></div>
+            <div class="product-info"><h3>Varian Pink</h3><p>Minuman jelly dengan warna pink yang lembut.</p><div class="product-bottom"><span class="price">Rp10.000</span><button class="add" onclick="addToCart('Varian Pink')" aria-label="Tambah Varian Pink">+</button></div></div>
+          </article>
+          <article class="product">
+            <div class="product-photo"><img src="assets/varian-cream.webp" alt="Jellycuu varian Cream"></div>
+            <div class="product-info"><h3>Varian Cream</h3><p>Minuman jelly dengan warna creamy yang lembut.</p><div class="product-bottom"><span class="price">Rp10.000</span><button class="add" onclick="addToCart('Varian Cream')" aria-label="Tambah Varian Cream">+</button></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how">
+      <div class="section-inner">
+        <div class="section-head"><div class="eyebrow">Easy as 1, 2, 3</div><h2>How to Order</h2><p>Pesan Jellycuu favoritmu dengan mudah.</p></div>
+        <div class="steps">
+          <div class="step"><span>01</span><h3>Pilih Menu</h3><p>Pilih varian minuman jelly yang kamu suka, lalu masukkan ke keranjang.</p></div>
+          <div class="step"><span>02</span><h3>Checkout</h3><p>Periksa pesanan dan jumlah item sebelum melanjutkan pemesanan.</p></div>
+          <div class="step"><span>03</span><h3>Kirim Pesanan</h3><p>Pesanan akan diteruskan ke WhatsApp untuk konfirmasi lebih lanjut.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-inner about">
+        <div class="about-mark"><img src="assets/logo-jellycuu.webp" alt="Logo Jellycuu"></div>
+        <div><div class="eyebrow">A little about us</div><h2>Sweetness in every cup.</h2><p>JELLYCUU adalah teman segar untuk hari-harimu. Kami ingin menghadirkan minuman jelly yang menyenangkan, praktis, dan cocok dinikmati kapan saja. Terima kasih sudah menjadi bagian dari cerita manis Jellycuu!</p><a class="primary" href="#menu">Yuk, pilih favoritmu</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footbrand">JELLYCUU</div><p>Fresh sip, happy day. © 2026 Jellycuu</p></footer>
+
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Keranjang belanja">
+    <div class="cart-head"><h3>Keranjang Kamu</h3><button class="close" onclick="closeCart()" aria-label="Tutup">&times;</button></div>
+    <div id="cartItems"><div class="empty">Keranjang kamu masih kosong ♡</div></div>
+    <div class="cart-foot"><div class="total"><span>Total</span><span id="cartTotal">Rp0</span></div><button class="checkout" id="checkoutBtn" onclick="checkout()" disabled>Pesan via WhatsApp ↗</button><div class="notice">Pesanan akan dikirim ke WhatsApp untuk konfirmasi. Silakan ganti nomor WhatsApp pada pengaturan kode.</div></div>
+  </aside>
+
+  <script>
+    // GANTI nomor di bawah dengan nomor WhatsApp admin, gunakan format 62 tanpa tanda +.
+    const WHATSAPP_NUMBER = "628xxxxxxxxxx";
+    // Jika ingin memakai Google Form, masukkan link Form di sini. Biarkan kosong untuk memakai WhatsApp.
+    const GOOGLE_FORM_URL = "";
+
+    const PRICE = 10000;
+    const cart = {};
+    const products = ["Varian Ungu","Varian Cokelat","Varian Pink","Varian Cream"];
+    const rupiah = n => "Rp" + n.toLocaleString("id-ID");
+
+    function addToCart(name){cart[name]=(cart[name]||0)+1;renderCart();openCart();}
+    function changeQty(name,delta){cart[name]=(cart[name]||0)+delta;if(cart[name]<=0)delete cart[name];renderCart();}
+    function renderCart(){
+      const entries=Object.entries(cart);
+      const count=entries.reduce((s,[,q])=>s+q,0);
+      const total=count*PRICE;
+      document.getElementById("cartCount").textContent=count;
+      document.getElementById("cartTotal").textContent=rupiah(total);
+      document.getElementById("checkoutBtn").disabled=count===0;
+      document.getElementById("cartItems").innerHTML=entries.length?entries.map(([name,q])=>`
+        <div class="cart-row"><div><strong>${name}</strong><small>${rupiah(PRICE)} / pcs</small></div>
+        <div class="qty"><button onclick="changeQty('${name}',-1)">−</button><span>${q}</span><button onclick="changeQty('${name}',1)">+</button></div></div>`).join(""):'<div class="empty">Keranjang kamu masih kosong ♡</div>';
+    }
+    function openCart(){document.getElementById("cartPanel").classList.add("show");document.getElementById("overlay").classList.add("show");}
+    function closeCart(){document.getElementById("cartPanel").classList.remove("show");document.getElementById("overlay").classList.remove("show");}
+    function checkout(){
+      const entries=Object.entries(cart);
+      if(!entries.length)return;
+      const count=entries.reduce((s,[,q])=>s+q,0);
+      const total=count*PRICE;
+      const lines=entries.map(([name,q])=>`- ${name} x${q} = ${rupiah(q*PRICE)}`).join("%0A");
+      const message=`Halo Jellycuu! Saya ingin memesan:%0A${lines}%0A%0ATotal: ${rupiah(total)}%0A%0ANama:%0AAlamat/pengambilan:`;
+      if(GOOGLE_FORM_URL.trim()){window.open(GOOGLE_FORM_URL,"_blank");return;}
+      if(WHATSAPP_NUMBER.includes("x")){alert("Nomor WhatsApp belum diatur. Buka file index.html lalu ganti WHATSAPP_NUMBER dengan nomor admin.");return;}
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`,"_blank");
+    }
+  </script>
+</body>
+</html>
